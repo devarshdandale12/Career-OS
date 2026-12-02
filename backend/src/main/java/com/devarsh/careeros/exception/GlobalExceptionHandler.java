@@ -34,11 +34,12 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.BAD_REQUEST, "Validation failed", errors);
     }
 
-    // The request body is missing or is not valid JSON
+    // The request body is missing, is not valid JSON, or has an invalid value
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleUnreadableBody(HttpMessageNotReadableException ex) {
         return buildResponse(HttpStatus.BAD_REQUEST,
-                "Request body is missing or is not valid JSON", Map.of());
+                "Request body is missing or invalid. Check the JSON format and values such as dates and dropdown options.",
+                Map.of());
     }
 
     // Safety net: the database rejected the data (for example, two people
